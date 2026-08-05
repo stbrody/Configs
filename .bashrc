@@ -31,7 +31,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
-if [[ -n "${CLAUDECODE}" ]] || [[ -n "${CURSOR_TRACE_ID}" ]]; then
+if [[ -n "${CLAUDECODE}" ]] || [[ -n "${CURSOR_TRACE_ID}" ]] || [[ -n "${CURSOR_AGENT}" ]] || [[ "$TERM_PROGRAM" == "vscode" ]]; then
   echo "Detected that shell is running within coding agent context, skipping shell customization"
   return
 fi
@@ -137,11 +137,16 @@ if command -v pyenv 1>/dev/null 2>&1; then
   eval "$(pyenv init -)"
 fi
 
-function repeat(){
-    for ((i=0;i<$1;i++)); do
-        eval ${*:2}
-    done
-}
+# `repeat` is a reserved word in zsh, so a definition here cannot survive a
+# round-trip through `functions`, which breaks tools that snapshot the shell.
+# The `function` keyword form is required so zsh can still parse this block.
+if [ -n "$BASH_VERSION" ]; then
+    function repeat(){
+        for ((i=0;i<$1;i++)); do
+            eval ${*:2}
+        done
+    }
+fi
 
 # source /Users/spencer/.docker/init-bash.sh || true # Added by Docker Desktop
 
