@@ -35,3 +35,13 @@
 	format = ssh
 [gpg "ssh"]
 	allowedSignersFile = ~/.config/git/allowed-signers
+[alias]
+  diff-no-tests = "!f() { [ $# -eq 0 ] && set -- main; git diff \"$@\" -- crates \
+  ':(exclude,glob)**/tests.rs' \
+  ':(exclude,glob)**/tests/**' \
+  ':(exclude,glob)**/snapshots/**' \
+  ':(exclude,glob)crates/*/benches/**' \
+  ':(exclude,glob)crates/quiet-cli/**' \
+  ':(exclude,glob)**/AGENTS.md' \
+  ':(exclude,glob)**/chaos/**' \
+  ':(exclude,glob)**/chaos.rs'; }; f"
