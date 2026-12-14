@@ -44,3 +44,7 @@ for hook in $HOME/.configs/githooks/*
 do
     cp -i $hook $HOME/.git_template/hooks/
 done
+
+# Setup Claude
+mkdir -p $HOME/.claude
+ln -s CLAUDE.md $HOME/.claude/CLAUDE.md
