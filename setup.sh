@@ -47,4 +47,4 @@ done
 
 # Setup Claude
 mkdir -p $HOME/.claude
-ln -s CLAUDE.md $HOME/.claude/CLAUDE.md
+ln -s $HOME/.configs/CLAUDE.md $HOME/.claude/CLAUDE.md
