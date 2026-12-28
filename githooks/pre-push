@@ -4,7 +4,6 @@ remote="$1"
 url="$2"
 read local_ref local_sha remote_ref remote_sha
 
-
 # Don't push if you have invalid error codes set
 # NOTE: The check runs against your currently checked out code, even if you are
 # trying to push a different branch
@@ -24,6 +23,11 @@ check_error_codes() {
 # NOTE: Getting the list of commits to be pushed can fail if the base commit on
 # the remote isn't a direct ancestor of the commits staged in your local repo.
 check_pending_commit_messages() {
+    if [[ -n "${CLAUDECODE}" ]] || [[ -n "${CURSOR_TRACE_ID}" ]] || [[ -n "${CURSOR_AGENT}" ]] || [[ "$TERM_PROGRAM" == "vscode" ]]; then
+        echo "Detected that shell is running within coding agent context, skipping interactive pre-push hook"
+        return
+    fi
+
     if [ "$local_sha" = "" ]
     then
         echo "No pending commits found!"
