@@ -12,3 +12,29 @@ Edits written in reply to feedback tend to answer the reviewer - "rather than X"
 - the surrounding sentences still agree with it.
 
 Fix anything that only makes sense with the conversation in hand.
+
+## Sign PR comments
+
+Whenever you post a comment on a pull request on my behalf (top-level comments,
+review summaries, inline review comments, and replies to review threads), end
+the comment with this line:
+
+_This comment was written by Claude._
+
+## Keep PR comments in a draft review
+
+Every comment you add to a pull request goes into a draft (pending) review, so
+that I can read and edit it before anyone else sees it. Add it to my existing
+draft review on that PR if there is one, and otherwise start a new one. Leave
+the review unsubmitted unless I ask you to submit it.
+
+- Inline comments and replies to review threads are attached to the draft
+  review. The GraphQL mutations `addPullRequestReviewThread` and
+  `addPullRequestReviewThreadReply` do this when given the draft review's id.
+- A general comment about the PR goes in the draft review's body, because
+  GitHub has no draft form of a top-level PR comment. Append to any text
+  already in the body instead of replacing it.
+- `gh pr comment` and the REST endpoints for single comments and replies publish
+  immediately, so do not use them for this.
+
+If a comment cannot be added as a draft, tell me and ask before posting it.
